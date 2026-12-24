@@ -3,8 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Starfall Siege Survivor | AstroCrafts Digital Studios</title>
-<meta name="description" content="Starfall Siege Survivor is a sci-fi pixel art survival game for Android by AstroCrafts Digital Studios.">
+<title>Starfall Siege Survivor | Sci-fi pixel art survival game for Android</title>
+<meta name="description" content="Starfall Siege Survivor is a free sci-fi pixel art roguelike survivor for Android. Blast endless alien waves, upgrade six weapons and unlock three heroes. By AstroCrafts Digital Studios.">
+<link rel="canonical" href="https://astrocrafts.github.io/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Starfall Siege Survivor">
+<meta property="og:description" content="A sci-fi pixel art roguelike survivor for Android. Blast endless alien waves and see how long you can hold the line.">
+<meta property="og:url" content="https://astrocrafts.github.io/">
+<meta property="og:image" content="https://astrocrafts.github.io/images/feature-graphic.png">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": "Starfall Siege Survivor",
+  "description": "A sci-fi pixel art roguelike survivor for Android. Blast endless alien waves, upgrade six weapons and unlock three heroes.",
+  "url": "https://astrocrafts.github.io/",
+  "installUrl": "https://play.google.com/store/apps/details?id=com.astrocrafts.starfallsiege",
+  "gamePlatform": "Android",
+  "operatingSystem": "Android",
+  "applicationCategory": "GameApplication",
+  "genre": ["Roguelike", "Survival", "Action"],
+  "author": { "@type": "Organization", "name": "AstroCrafts Digital Studios" },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
+
 <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;600&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -14,6 +40,9 @@
     --heading: #2b2f77;
     --link: #00677f;
     --line: #9aa6d6;
+    --panel: #ffffff;
+    --button-bg: #00677f;
+    --button-text: #ffffff;
   }
   @media (prefers-color-scheme: dark) {
     :root {
@@ -23,6 +52,9 @@
       --heading: #ffd166;
       --link: #5ee6ff;
       --line: #343b72;
+      --panel: #151a3a;
+      --button-bg: #ffd166;
+      --button-text: #0c0f24;
     }
   }
   * { box-sizing: border-box; }
@@ -37,26 +69,90 @@
   h1 { font-size: clamp(2rem, 9vw, 3.25rem); margin: 2rem 0 1rem; }
   h2 { font-size: 1.25rem; margin-top: 2.5rem; }
   a { color: var(--link); }
-  a:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
   footer { border-top: 4px solid var(--line); margin-top: 2rem; }
+  .small { font-size: 0.95rem; opacity: 0.85; }
+
+  .banner { width: 100%; height: auto; display: block; border: 4px solid var(--line); }
+  .button {
+    display: inline-block;
+    padding: 0.85rem 1.5rem;
+    background: var(--button-bg);
+    color: var(--button-text);
+    font-family: "Silkscreen", monospace;
+    font-weight: 700;
+    font-size: 1.1rem;
+    text-decoration: none;
+    border: 4px solid var(--line);
+  }
+  .button:hover { filter: brightness(1.1); }
+
+  .trailer {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--panel);
+    border: 4px solid var(--line);
+    display: grid;
+    place-items: center;
+  }
+  .trailer a { font-family: "Silkscreen", monospace; font-size: 1.1rem; }
+  .trailer iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .gallery {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    padding-bottom: 0.75rem;
+    scroll-snap-type: x proximity;
+  }
+  .gallery img {
+    flex: 0 0 auto;
+    width: 11.25rem;
+    height: auto;
+    border: 4px solid var(--line);
+    scroll-snap-align: start;
+  }
 </style>
 </head>
 <body>
 <main>
   <h1>Starfall Siege Survivor</h1>
+  <img class="banner" src="images/feature-graphic.png" width="1024" height="500" alt="Starfall Siege Survivor: the green armored Ranger hero faces a swarm of aliens" onerror="this.remove()">
   <p>A sci-fi pixel art survival game for Android. Hold out against endless waves of enemies for as long as you can.</p>
-  <p>Coming soon to Google Play.</p>
+  <p><a class="button" data-play href="https://play.google.com/store/apps/details?id=com.astrocrafts.starfallsiege&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dlanding">Get it on Google Play</a></p>
+  <p class="small">Free to play. Contains ads and optional in-app purchases.</p>
+
+  <h2>Trailer</h2>
+  <div class="trailer" id="trailer">
+    <a id="trailer-link" href="https://www.youtube.com/watch?v=6J0KxWRGIjE">Watch the trailer</a>
+  </div>
+
+  <section id="gallery-section">
+    <h2>Screenshots</h2>
+    <div class="gallery" id="gallery">
+      <img src="images/screenshot-1.png" width="540" height="960" alt="Hero holding the line against a swarm of aliens">
+      <img src="images/screenshot-2.png" width="540" height="960" alt="Level-up cards offering a new weapon or upgrade">
+      <img src="images/screenshot-3.png" width="540" height="960" alt="Several weapons firing at once">
+      <img src="images/screenshot-4.png" width="540" height="960" alt="A boss fight">
+      <img src="images/screenshot-5.png" width="540" height="960" alt="The upgrade tree in the Upgrades shop">
+      <img src="images/screenshot-6.png" width="540" height="960" alt="The Heroes screen with the Ranger, Vanguard and Engineer">
+      <img src="images/screenshot-7.png" width="540" height="960" alt="Best Runs and the online leaderboard">
+    </div>
+  </section>
 
   <h2>How it plays</h2>
   <ul>
     <li>Defeat enemies and collect EXP gems to level up during a run.</li>
+    <li>Endless waves: new enemy types join the fight, everything speeds up over time, and bosses arrive.</li>
     <li>Unlock and upgrade six weapons, from the Auto Blaster to Chain Lightning.</li>
-    <li>Play as the Ranger, Vanguard or Engineer.</li>
+    <li>Play as the Ranger, Vanguard or Engineer. The Vanguard and Engineer unlock as you buy weapons in the Upgrades shop.</li>
+    <li>Spend the credits you earn on permanent upgrades between runs.</li>
+    <li>Complete bounties and claim a daily reward.</li>
     <li>Chase your best score and longest survival time.</li>
   </ul>
 
   <h2>Online and offline</h2>
-  <p>The game works offline. If you choose to sign in with Google Play Games, your best score and longest survival time appear on online leaderboards, along with your gamer name.</p>
+  <p>The game works offline. If you choose to sign in with Google Play Games, your best score and longest survival time appear on online leaderboards, along with your gamer name. Scores earned offline upload when you reconnect.</p>
   <p>The game is free, with ads and optional in-app purchases.</p>
 
   <h2>Privacy and contact</h2>
@@ -65,6 +161,45 @@
 </main>
 <footer>
   <p>AstroCrafts Digital Studios</p>
+  <p class="small">Google Play and the Google Play logo are trademarks of Google LLC.</p>
 </footer>
+
+<script>
+(function () {
+  // 1. Tag the Google Play buttons with where the visitor came from.
+  //    Visit the page as https://astrocrafts.github.io/?src=reddit (letters, digits, - and _ only)
+  //    and Play Console will list those installs under the UTM source "reddit".
+  var params = new URLSearchParams(window.location.search);
+  var source = (params.get("src") || "website").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "website";
+  var referrer = "utm_source=" + source + "&utm_medium=landing&utm_campaign=landing";
+  var playUrl = "https://play.google.com/store/apps/details?id=com.astrocrafts.starfallsiege&referrer=" + encodeURIComponent(referrer);
+  document.querySelectorAll("[data-play]").forEach(function (link) { link.href = playUrl; });
+
+  // 2. The trailer only loads from YouTube after the visitor clicks it.
+  var trailerLink = document.getElementById("trailer-link");
+  if (trailerLink) {
+    trailerLink.addEventListener("click", function (event) {
+      event.preventDefault();
+      var frame = document.createElement("iframe");
+      frame.src = "https://www.youtube-nocookie.com/embed/6J0KxWRGIjE?autoplay=1&rel=0";
+      frame.title = "Starfall Siege Survivor gameplay trailer";
+      frame.allow = "autoplay; encrypted-media; picture-in-picture";
+      frame.allowFullscreen = true;
+      document.getElementById("trailer").replaceChildren(frame);
+    });
+  }
+
+  // 3. Screenshots that have not been uploaded yet are dropped; the section hides if none remain.
+  window.addEventListener("load", function () {
+    var gallery = document.getElementById("gallery");
+    var images = Array.prototype.slice.call(gallery.querySelectorAll("img"));
+    var shown = 0;
+    images.forEach(function (img) {
+      if (img.complete && img.naturalWidth > 0) { shown += 1; } else { img.remove(); }
+    });
+    if (shown === 0) { document.getElementById("gallery-section").hidden = true; }
+  });
+})();
+</script>
 </body>
 </html>
